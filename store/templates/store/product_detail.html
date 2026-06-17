@@ -1,0 +1,164 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <img src="{{ product.image.url }}"
+             class="img-fluid">
+
+    </div>
+
+    <div class="col-md-6">
+
+        <h2>
+            {{ product.name }}
+        </h2>
+
+        <h4 class="text-success">
+            ₹ {{ product.price }}
+        </h4>
+
+        <p>
+
+        {% if product.ai_description %}
+
+            {{ product.ai_description }}
+
+        {% else %}
+
+            {{ product.description }}
+
+        {% endif %}
+
+        </p>
+
+        <a
+        href="{% url 'enhance_description' product.id %}"
+        class="btn btn-outline-primary mt-3">
+
+        ✨ Enhance Description
+
+        </a>
+
+        <form method="POST"
+              action="{% url 'add_to_cart' product.id %}"
+              class="mt-4">
+
+            {% csrf_token %}
+
+            {% if product.category == 'clothes' %}
+
+                <label class="fw-bold mb-2">
+                    Select Size
+                </label>
+
+                <div class="mb-3">
+
+                    <input type="radio" class="btn-check" name="size" id="xs" value="XS" required>
+                    <label class="btn btn-outline-dark me-2" for="xs">XS</label>
+
+                    <input type="radio" class="btn-check" name="size" id="s" value="S">
+                    <label class="btn btn-outline-dark me-2" for="s">S</label>
+
+                    <input type="radio" class="btn-check" name="size" id="m" value="M">
+                    <label class="btn btn-outline-dark me-2" for="m">M</label>
+
+                    <input type="radio" class="btn-check" name="size" id="l" value="L">
+                    <label class="btn btn-outline-dark me-2" for="l">L</label>
+
+                </div>
+
+            {% endif %}
+
+            <label class="fw-bold mb-2">
+                Quantity
+            </label>
+
+            <input type="number"
+                   name="quantity"
+                   id="quantity"
+                   value="1"
+                   min="1"
+                   class="form-control mb-3"
+                   style="max-width:120px;">
+
+            <h5>
+                Total Price:
+                ₹ <span id="totalPrice" data-unit-price="{{ product.price }}">{{ product.price }}</span>
+            </h5>
+
+            <div class="d-flex gap-2 flex-wrap mt-3">
+                {% if product.stock > 0 %}
+
+                <button type="submit"
+                        name="action"
+                        value="add_to_cart"
+                        class="btn btn-warning">
+                    Add to Cart
+                </button>
+
+                {% else %}
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        disabled>
+                    Out of Stock
+                </button>
+
+                {% endif %}
+
+                <button type="submit"
+                        name="action"
+                        value="buy_now"
+                        class="btn btn-dark">
+                    Buy Now
+                </button>
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-outline-secondary">
+                    Continue Shopping
+                </a>
+            </div>
+
+        </form>
+
+        <script>
+            (function() {
+                const qtyInput = document.getElementById('quantity');
+                const totalEl = document.getElementById('totalPrice');
+                const unitPrice = parseFloat(totalEl.dataset.unitPrice) || 0;
+
+                function updateTotal() {
+                    const qty = Math.max(1, parseInt(qtyInput.value || 1, 10));
+                    const total = (unitPrice * qty).toFixed(2);
+                    // remove trailing .00 if not needed
+                    totalEl.textContent = Number(total) % 1 === 0 ? String(Math.round(total)) : total;
+                }
+
+                qtyInput.addEventListener('input', updateTotal);
+                // initialize
+                updateTotal();
+            })();
+        </script>
+
+    </div>
+
+</div>
+
+<script>
+    const quantityInput = document.querySelector("input[name='quantity']");
+    const totalPrice = document.getElementById("totalPrice");
+    const productPrice = Number("{{ product.price }}");
+
+    if (quantityInput) {
+        quantityInput.addEventListener("input", function () {
+            const quantity = Number(quantityInput.value);
+            totalPrice.textContent = productPrice * quantity;
+        });
+    }
+</script>
+
+{% endblock %}

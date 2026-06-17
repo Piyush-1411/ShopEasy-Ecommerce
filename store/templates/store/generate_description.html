@@ -1,0 +1,62 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>AI Product Description Generator</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+
+            <label>Product Name</label>
+
+            <input
+                type="text"
+                name="name"
+                class="form-control"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Category</label>
+
+            <input
+                type="text"
+                name="category"
+                class="form-control"
+                required>
+
+        </div>
+
+        <button
+            class="btn btn-success">
+
+            ✨ Generate
+
+        </button>
+
+    </form>
+
+    {% if description %}
+
+    <div class="mt-4">
+
+        <h4>Generated Description</h4>
+
+        <textarea
+            class="form-control"
+            rows="8">{{ description }}</textarea>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

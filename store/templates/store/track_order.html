@@ -1,0 +1,25 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Track Order #{{ order.id }}</h2>
+
+    <div class="card p-4 mt-3">
+
+        <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+
+        <p><strong>Delivery By:</strong> {{ order.delivery_date }}</p>
+
+        <p><strong>Address:</strong> {{ order.address }}, {{ order.city }} - {{ order.pincode }}</p>
+
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

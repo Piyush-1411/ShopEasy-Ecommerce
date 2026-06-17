@@ -1,0 +1,167 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        Checkout
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+                        Delivery Address
+                    </h4>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                   name="full_name"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Phone Number
+                            </label>
+
+                            <input type="text"
+                                   name="phone"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Address
+                            </label>
+
+                            <textarea name="address"
+                                      class="form-control"
+                                      rows="3"
+                                      required></textarea>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    City
+                                </label>
+
+                                <input type="text"
+                                       name="city"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Pincode
+                                </label>
+
+                                <input type="text"
+                                       name="pincode"
+                                       class="form-control"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 mt-3">
+
+                            Continue to Payment
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-5">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h4 class="mb-3">
+                        Price Summary
+                    </h4>
+
+                    {% for item in cart_items %}
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>
+                                {{ item.product.name }} × {{ item.quantity }}
+
+                                {% if item.size %}
+                                    <small class="text-muted">
+                                        ({{ item.size }})
+                                    </small>
+                                {% endif %}
+                            </span>
+
+                            <span>
+                                ₹ {{ item.product.price }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>
+                            Total Amount
+                        </strong>
+
+                        <strong>
+                            ₹ {{ total }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

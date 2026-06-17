@@ -1,0 +1,323 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<section class="category-strip">
+
+    <div class="container-fluid category-scroll">
+
+        <a href="{% url 'home' %}"
+           class="category-pill {% if not selected_category %}active{% endif %}">
+
+            <i class="bi bi-grid-fill"></i>
+            All
+
+        </a>
+
+        {% for value, label in categories %}
+
+            <a href="{% url 'home' %}?category={{ value }}"
+               class="category-pill {% if selected_category == value %}active{% endif %}">
+
+                {% if value == 'electronics' %}
+                    <i class="bi bi-laptop"></i>
+                {% elif value == 'clothes' %}
+                    <i class="bi bi-bag-heart"></i>
+                {% elif value == 'books' %}
+                    <i class="bi bi-book"></i>
+                {% elif value == 'groceries' %}
+                    <i class="bi bi-basket"></i>
+                {% elif value == 'beauty' %}
+                    <i class="bi bi-stars"></i>
+                {% else %}
+                    <i class="bi bi-tag"></i>
+                {% endif %}
+
+                {{ label }}
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="hero-banner">
+
+    <div class="container-fluid">
+
+        <div class="hero-content">
+
+            <div class="hero-text-box">
+
+                <h1>Shop Smart, Shop Easy</h1>
+
+                <h3>Great Quality, Best Prices</h3>
+
+                <p>Top products. Trusted sellers. Fast delivery.</p>
+
+                <a href="#products"
+                   class="hero-btn">
+                    Start Shopping
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="floating-card card-one">
+                    <i class="bi bi-phone"></i>
+                    <span>Mobiles</span>
+                </div>
+
+                <div class="floating-card card-two">
+                    <i class="bi bi-watch"></i>
+                    <span>Gadgets</span>
+                </div>
+
+                <div class="shopping-bag">
+                    <i class="bi bi-bag-heart-fill"></i>
+                </div>
+
+                <div class="floating-card card-three">
+                    <i class="bi bi-truck"></i>
+                    <span>Fast Delivery</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features-strip">
+
+    <div class="container-fluid">
+
+        <div class="row g-3">
+
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-truck"></i>
+                    <div>
+                        <h6>Free Delivery</h6>
+                        <p>On selected orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <div>
+                        <h6>Easy Returns</h6>
+                        <p>Simple return policy</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-credit-card"></i>
+                    <div>
+                        <h6>Secure Payment</h6>
+                        <p>Safe checkout</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-award"></i>
+                    <div>
+                        <h6>Best Prices</h6>
+                        <p>Great deals daily</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="products-section"
+         id="products">
+
+    <div class="container-fluid">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    {% if selected_category %}
+                        {{ selected_category|title }} Products
+                    {% else %}
+                        Best Picks for You
+                    {% endif %}
+                </h2>
+
+                <p>Explore products from your favorite categories.</p>
+
+            </div>
+
+            <a href="{% url 'home' %}">
+                View all
+                <i class="bi bi-chevron-right"></i>
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for product in products %}
+
+            <div class="col-xl-3 col-lg-4 col-md-6">
+
+                <div class="product-card"
+                     data-url="{% url 'product_detail' product.id %}">
+
+                    <div class="product-img-wrap">
+
+                        <img src="{{ product.image.url }}"
+     alt="{{ product.name }}">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>{{ product.name }}</h5>
+
+                        <p>{{ product.description|truncatewords:8 }}</p>
+
+                        <h4>₹{{ product.price }}</h4>
+
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="add-cart-btn">
+
+                            View Product
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-products">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <h4>No products found</h4>
+
+                    <p>Try another category or search keyword.</p>
+
+                    <a href="{% url 'home' %}"
+                       class="hero-btn">
+                        Back to Products
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="promo-section">
+
+    <div class="container-fluid">
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-6">
+
+                <div class="promo-card purple-light">
+
+                    <h5>Electronics Store</h5>
+                    <p>Up to 60% Off</p>
+
+                    <span>
+                        <a href="{% url 'home' %}?category=electronics">
+                            Shop Now →
+                        </a>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 col-6">
+
+                <div class="promo-card pink-light">
+
+                    <h5>Fashion Deals</h5>
+                    <p>Min. 40% Off</p>
+
+                    <span>
+                        <a href="{% url 'home' %}?category=clothes">
+                            Explore Now →
+                        </a>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 col-6">
+
+                <div class="promo-card peach-light">
+
+                    <h5>Beauty Bonanza</h5>
+                    <p>Up to 50% Off</p>
+
+                    <span>
+                        <a href="{% url 'home' %}?category=beauty">
+                            Shop Now →
+                        </a>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 col-6">
+
+                <div class="promo-card green-light">
+
+                    <h5>Grocery Savings</h5>
+                    <p>Up to 30% Off</p>
+
+                    <span>
+                        <a href="{% url 'home' %}?category=groceries">
+                            Shop Now →
+                        </a>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

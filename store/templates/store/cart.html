@@ -1,0 +1,105 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Your Cart
+</h2>
+
+{% if cart_items %}
+
+<table class="table align-middle">
+
+    <thead>
+
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Size</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in cart_items %}
+
+        <tr>
+
+            <td>
+                {{ item.product.name }}
+            </td>
+
+            <td>
+                ₹ {{ item.product.price }}
+            </td>
+
+            <td>
+                {{ item.quantity }}
+            </td>
+
+            <td>
+                {% if item.size %}
+                    {{ item.size }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+
+            <td>
+                ₹ {{ item.product.price|floatformat:2 }} × {{ item.quantity }}
+            </td>
+
+            <td>
+
+                <a href="{% url 'move_to_wishlist' item.id %}"
+                   class="btn btn-outline-danger btn-sm mb-1">
+                    Move to Wishlist
+                </a>
+
+                <a href="{% url 'remove_from_cart' item.id %}"
+                   class="btn btn-outline-secondary btn-sm mb-1">
+                    Remove
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<h4>
+    Grand Total: ₹ {{ total }}
+</h4>
+
+<a href="{% url 'checkout' %}"
+   class="btn btn-success mt-3">
+    Proceed To Checkout
+</a>
+
+<a href="{% url 'home' %}"
+   class="btn btn-outline-primary mt-3">
+    Continue Shopping
+</a>
+
+{% else %}
+
+<div class="alert alert-info">
+    Cart is empty.
+</div>
+
+<a href="{% url 'home' %}"
+   class="btn btn-primary">
+    Start Shopping
+</a>
+
+{% endif %}
+
+{% endblock %}

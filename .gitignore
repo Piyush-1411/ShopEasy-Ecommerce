@@ -1,0 +1,54 @@
+# ============================
+# Virtual Environment
+# ============================
+
+# Python virtual environment
+ecom/
+
+
+# ============================
+# Python Cache Files
+# ============================
+
+# Python cache folders
+__pycache__/
+
+# Compiled Python files
+*.pyc
+
+
+# ============================
+
+
+# ============================
+# Environment Variables
+# ============================
+
+# Secret keys and API credentials
+.env
+
+
+# ============================
+# Static Files (Generated)
+# ============================
+
+# Generated static files
+staticfiles/
+
+
+# ============================
+# VS Code Settings
+# ============================
+
+.vscode/
+
+
+# ============================
+# Operating System Files
+# ============================
+
+# Windows
+Thumbs.db
+
+# macOS
+.DS_Store
